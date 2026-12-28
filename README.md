@@ -7,7 +7,10 @@ UMass Amherst, ECE 304 Junior Design Project (JDP26), spring 2026
 
 An STM32 plays a stored audio sample at 44.1 kHz and adds mute, echo or reverb. The sound then goes through a low-pass filter on a circuit board we designed in KiCad. Turning a knob sweeps the filter from about 100 Hz to 12 kHz.
 
-![The finished DJ deck: speaker, STM32 board, breadboard and filter board](dj-deck-build.jpg)
+<img width="1600" height="1200" alt="image" src="https://github.com/user-attachments/assets/0b47d421-171f-4ae8-9c57-08f4d496a7bc" />
+
+<img width="467" height="322" alt="image" src="https://github.com/user-attachments/assets/dcbd3a7d-4405-4e97-99af-91144dd9f913" />
+
 
 ## How it works
 
@@ -49,7 +52,8 @@ We measured the optocouplers to choose the PWM values for each step. With 4.7 nF
 
 ### Circuit board
 
-![KiCad layout of the filter board](dj-deck-board.png)
+<img width="910" height="662" alt="image" src="https://github.com/user-attachments/assets/bafbf984-f66f-4126-97b5-f8126e620641" />
+
 
 ## Hardware
 
