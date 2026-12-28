@@ -9,9 +9,6 @@ An STM32 plays a stored audio sample at 44.1 kHz and adds mute, echo or reverb. 
 
 <img width="1600" height="1200" alt="image" src="https://github.com/user-attachments/assets/0b47d421-171f-4ae8-9c57-08f4d496a7bc" />
 
-<img width="467" height="322" alt="image" src="https://github.com/user-attachments/assets/dcbd3a7d-4405-4e97-99af-91144dd9f913" />
-
-
 ## How it works
 
 ```mermaid
@@ -89,7 +86,9 @@ The serial monitor shows each effect turning on or off, and the new cutoff frequ
 - **Volume knob:** its footprint didn't match the real part, which grounded the wrong pin. We removed it and connected it with wires, as shown below.
 - **Live audio:** we planned to process live audio, but hardware limits led us to use a stored sample instead.
 
-![The filter board with its volume knob attached by wires](dj-deck-rework.jpg)
+
+<img width="467" height="322" alt="image" src="https://github.com/user-attachments/assets/dcbd3a7d-4405-4e97-99af-91144dd9f913" />
+
 
 Next time, we would check every footprint against its datasheet and plan the full signal path before ordering the board.
 
