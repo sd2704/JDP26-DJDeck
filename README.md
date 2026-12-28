@@ -36,7 +36,8 @@ Press a key again to turn that effect off. Echo and reverb use circular buffers 
 
 ### Filter
 
-![Schematic of the low-pass filter](dj-deck-schematic.png)
+<img width="962" height="401" alt="image" src="https://github.com/user-attachments/assets/0febed29-1272-4a0f-af1f-b47449477b4d" />
+
 
 The filter is a Sallen-Key low-pass design built around a TLV2372 op-amp. Its cutoff depends on two resistances, which come from two NSL-32R2 optocouplers. Each one has an LED facing a light-sensitive resistor:
 
