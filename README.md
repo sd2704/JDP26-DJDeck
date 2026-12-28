@@ -3,9 +3,11 @@
 A small DJ deck with digital audio effects and an analog filter that is tuned with light.
 
 Sean DiMattio and Sawyer Mercier<br>
-UMass Amherst, JDP26 course project, spring 2026
+UMass Amherst, ECE 304 Junior Design Project (JDP26), spring 2026
 
 An STM32 plays a stored audio sample at 44.1 kHz and adds mute, echo or reverb. The sound then goes through a low-pass filter on a circuit board we designed in KiCad. Turning a knob sweeps the filter from about 100 Hz to 12 kHz.
+
+![The finished DJ deck: speaker, STM32 board, breadboard and filter board](dj-deck-build.jpg)
 
 ## How it works
 
@@ -53,7 +55,9 @@ We measured the optocouplers to choose the PWM values for each step. With 4.7 nF
 - STM32 Nucleo-F303RE
 - TLV2372 op-amp
 - 2 NSL-32R2 optocouplers
-- 10 kΩ potentiometers
+- 10 kΩ volume potentiometer on the filter board
+- Potentiometer for the filter knob
+- Speaker
 - Custom filter PCB, plus resistors and capacitors shown in the schematic
 
 | Nucleo pin | Connects to |
@@ -70,16 +74,17 @@ Built with PlatformIO and the Arduino framework.
 1. Open the project in VS Code with the PlatformIO extension.
 2. Connect the Nucleo by USB, then build and upload.
 3. Open the serial monitor at 115200 baud.
-4. Press the black reset button on the Nucleo to show the menu.
-5. Press `m`, `e` or `r` to toggle effects, and turn the knob to move the filter.
+4. The sample plays on a loop. Press `m`, `e` or `r` to toggle effects, and turn the knob to move the filter.
 
-The audio sample is stored in `audio_array.h`.
+The serial monitor shows each effect turning on or off, and the new cutoff frequency when you turn the knob. The audio sample is stored in `audio_array.h`.
 
 ## What went wrong, and what we learned
 
 - **Audio jack:** we first wired the jack straight into the filter, so the STM32 had no way to add effects. We removed it and rewired the board so the DAC feeds the filter.
-- **Volume knob:** its footprint didn't match the real part, which grounded the wrong pin. We removed it and connected it with wires.
+- **Volume knob:** its footprint didn't match the real part, which grounded the wrong pin. We removed it and connected it with wires, as shown below.
 - **Live audio:** we planned to process live audio, but hardware limits led us to use a stored sample instead.
+
+![The filter board with its volume knob attached by wires](dj-deck-rework.jpg)
 
 Next time, we would check every footprint against its datasheet and plan the full signal path before ordering the board.
 
